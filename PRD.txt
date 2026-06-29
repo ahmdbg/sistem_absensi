@@ -1,0 +1,229 @@
+Product Requirements Document (PRD) - Sistem Absensi
+Versi: 2.0
+Status: Draft / Development Ready
+Tanggal: 29 Juni 2026
+
+1. Ringkasan Eksekutif
+Sistem Absensi adalah aplikasi berbasis web yang dirancang untuk membantu organisasi, sekolah, atau institusi sederhana dalam mencatat kehadiran pegawai secara digital. Aplikasi ini memungkinkan pegawai melakukan absensi masuk dan pulang, mengajukan izin, serta memberikan akses admin untuk melihat, menyetujui, dan memantau rekap kehadiran.
+
+Tujuan utama sistem ini adalah menggantikan pencatatan absensi manual yang rawan kesalahan, mempersingkat proses administrasi, dan menyediakan data kehadiran yang lebih terstruktur untuk kebutuhan monitoring dan pelaporan.
+
+2. Latar Belakang dan Masalah yang Diselesaikan
+Saat ini, pencatatan kehadiran sering dilakukan secara manual melalui buku absensi, spreadsheet, atau catatan tulis tangan. Kondisi ini menimbulkan beberapa masalah, antara lain:
+- Data absensi tidak konsisten dan rentan hilang.
+- Proses rekap membutuhkan waktu lama.
+- Pengajuan izin sulit dilacak dan sering tidak terdokumentasi dengan baik.
+- Admin kesulitan memantau status kehadiran pegawai secara real-time.
+
+Sistem absensi digital ini diharapkan menjadi solusi sederhana, cepat, dan mudah digunakan oleh pegawai maupun admin.
+
+3. Tujuan Produk
+- Mempermudah pegawai dalam melakukan absensi masuk dan pulang.
+- Memungkinkan pegawai mengajukan izin dengan alur yang jelas.
+- Memberikan admin akses untuk melihat daftar izin dan menyetujui/menolak.
+- Menyediakan rekap kehadiran yang dapat dipakai untuk kebutuhan administrasi.
+- Mengurangi ketergantungan pada pencatatan manual.
+
+4. Sasaran Bisnis dan Manfaat
+- Mengurangi beban administrasi HR atau operator.
+- Meningkatkan akurasi data kehadiran.
+- Mempercepat proses validasi izin.
+- Menyediakan data historis absensi yang lebih terorganisir.
+- Memungkinkan pengawasan kinerja kehadiran secara lebih terstruktur.
+
+5. Pemangku Kepentingan
+- Pegawai: pengguna utama yang melakukan absensi dan pengajuan izin.
+- Admin: pengguna yang mengelola izin, melihat rekap, dan memantau data kehadiran.
+- IT/Operator: bertanggung jawab atas instalasi, konfigurasi, pemeliharaan, dan backup data.
+- Pimpinan / Atasan: pihak yang dapat memanfaatkan rekap absensi untuk evaluasi dan monitoring.
+
+6. Persona Pengguna
+6.1 Pegawai
+- Membutuhkan proses absensi yang cepat dan tidak ribet.
+- Ingin bisa mengajukan izin kapan saja tanpa harus datang ke admin langsung.
+- Mengharapkan dashboard sederhana yang menunjukkan status absensi harian.
+
+6.2 Admin
+- Membutuhkan tampilan ringkas yang memuat daftar izin dan rekap absensi.
+- Membutuhkan kontrol untuk menyetujui atau menolak pengajuan izin.
+- Membutuhkan akses data yang cepat dan dapat dipercaya.
+
+6.3 IT/Operator
+- Membutuhkan sistem yang mudah diinstal dan dikonfigurasi.
+- Membutuhkan struktur database yang jelas dan aman.
+
+7. Ruang Lingkup Fungsional
+7.1 Fitur yang Disertakan (In Scope)
+- Autentikasi pengguna melalui login dan logout.
+- Dashboard khusus untuk pegawai dan admin.
+- Absensi masuk dan absensi pulang.
+- Pengajuan izin dengan jenis, tanggal, dan keterangan.
+- Approval izin oleh admin.
+- Rekap absensi per pegawai dan rentang tanggal.
+- Pengaturan jam kerja dasar dan toleransi keterlambatan.
+
+7.2 Fitur yang Tidak Disertakan Saat Ini (Out of Scope)
+- Fingerprint / face recognition.
+- Lokasi GPS real-time.
+- Notifikasi email/SMS otomatis.
+- Export laporan ke Excel/CSV.
+- Multi-tenant atau modul HR kompleks.
+- Integrasi dengan sistem payroll atau ERP.
+
+8. Persyaratan Fungsional
+F1. Autentikasi
+- Sistem harus memungkinkan pengguna login menggunakan email dan password.
+- Sistem harus menolak akses jika kredensial tidak valid.
+- Sistem harus mengarahkan pengguna ke dashboard yang sesuai berdasarkan role (admin/pegawai).
+- Sistem harus menyediakan fitur logout yang mengakhiri sesi pengguna.
+
+F2. Dashboard Pengguna
+- Pegawai melihat dashboard yang memuat informasi singkat tentang status absensi hari ini.
+- Admin melihat dashboard yang memuat ringkasan data absensi dan pengajuan izin.
+
+F3. Absensi Masuk
+- Pegawai dapat melakukan absensi masuk pada hari kerja.
+- Sistem mencatat tanggal dan jam absensi.
+- Sistem dapat menandai status absensi sebagai hadir atau terlambat berdasarkan jam kerja dan toleransi keterlambatan.
+- Jika pegawai sudah pernah melakukan absensi masuk untuk tanggal yang sama, sistem tidak boleh membuat data ganda.
+
+F4. Absensi Pulang
+- Pegawai dapat melakukan absensi pulang setelah absensi masuk tercatat.
+- Sistem mencatat waktu pulang.
+- Jika waktu pulang terlalu cepat atau tidak sesuai dengan aturan jam kerja, sistem dapat menandai status pulang sesuai ketentuan yang ditetapkan.
+
+F5. Pengajuan Izin
+- Pegawai dapat mengajukan izin dengan jenis izin, rentang tanggal, dan keterangan.
+- Data pengajuan izin disimpan dengan status pending sampai disetujui atau ditolak.
+- Sistem harus mencegah pengajuan izin yang tidak valid, misalnya tanggal selesai lebih kecil dari tanggal mulai.
+
+F6. Persetujuan Izin
+- Admin dapat melihat daftar pengajuan izin yang masuk.
+- Admin dapat menyetujui atau menolak setiap pengajuan.
+- Setelah diproses, status approval berubah sesuai keputusan admin.
+
+F7. Rekap Absensi
+- Admin dapat melihat rekap absensi per pegawai untuk rentang tanggal tertentu.
+- Data rekap harus memuat informasi yang cukup untuk memahami status kehadiran tiap pegawai.
+- Sistem harus menampilkan data yang konsisten berdasarkan tanggal dan user yang dipilih.
+
+F8. Pengaturan Jam Kerja
+- Sistem menyediakan data jam kerja dasar (jam masuk, jam pulang, toleransi keterlambatan).
+- Pengaturan ini dapat digunakan sebagai acuan perhitungan status absensi.
+
+9. Persyaratan Non-Fungsional
+N1. Platform dan Teknologi
+- Aplikasi dibangun dengan PHP dan basis data MySQL/MariaDB.
+- Sistem harus kompatibel dengan lingkungan lokal seperti XAMPP atau server web PHP standar.
+
+N2. Keamanan
+- Semua input pengguna harus disanitasi untuk mencegah injeksi dan XSS.
+- Halaman yang memerlukan akses khusus harus dilindungi dengan sesi.
+- Password disimpan dalam bentuk hash yang aman.
+
+N3. Kegunaan / UX
+- Antarmuka harus sederhana, jelas, dan mudah dipahami oleh pengguna non-teknis.
+- Navigasi utama harus mudah dijangkau dari dashboard.
+
+N4. Kinerja
+- Sistem harus mampu menangani puluhan pengguna tanpa mengalami gangguan signifikan.
+- Proses login, absensi, dan pencarian data harus berjalan dalam waktu yang wajar.
+
+N5. Pemeliharaan
+- Struktur kode harus terorganisir agar memudahkan pengembangan lebih lanjut.
+- Konfigurasi database dan autentikasi harus dipisahkan ke file atau modul terpisah.
+
+10. Aturan Bisnis dan Logika Utama
+- Setiap pengguna hanya bisa memiliki satu role: admin atau pegawai.
+- Absensi hanya bisa dilakukan sekali per pengguna per tanggal.
+- Pengajuan izin harus memiliki rentang tanggal yang valid.
+- Admin menjadi satu-satunya pihak yang dapat mengubah status izin.
+- Data absensi dan izin harus tercatat dengan timestamp atau tanggal yang jelas.
+- Sistem tidak boleh mengizinkan akses halaman admin oleh pegawai.
+
+11. Model Data yang Diperlukan
+Tabel utama yang diharapkan:
+- users: menyimpan data pengguna (id, nama_lengkap, email, password, role, created_at)
+- jam_kerja: menyimpan aturan jam kerja (jam_masuk, jam_pulang, toleransi_keterlambatan)
+- absensi: menyimpan data absensi harian pegawai (user_id, tanggal, jam_absen_masuk, jam_absen_pulang, status_masuk, status_pulang, alasan_pulang_cepat)
+- pengajuan_izin: menyimpan pengajuan izin pegawai (user_id, jenis_izin, tanggal_mulai, tanggal_selesai, keterangan, status_approval)
+
+12. Alur Pengguna Utama
+12.1 Alur Login
+- Pengguna membuka halaman login.
+- Sistem memvalidasi email dan password.
+- Jika valid, sistem membuat sesi dan mengarahkan ke dashboard sesuai role.
+- Jika tidak valid, sistem menampilkan pesan error.
+
+12.2 Alur Absensi Masuk
+- Pegawai membuka dashboard.
+- Pegawai memilih fitur absensi masuk.
+- Sistem memeriksa apakah absensi untuk tanggal tersebut sudah ada.
+- Jika belum ada, sistem menyimpan data absensi masuk.
+- Jika sudah ada, sistem menampilkan pesan bahwa absensi sudah dilakukan.
+
+12.3 Alur Absensi Pulang
+- Pegawai membuka fitur absensi pulang.
+- Sistem memeriksa apakah absensi masuk sudah ada untuk hari tersebut.
+- Jika ya, sistem mencatat absensi pulang.
+- Jika belum, sistem menolak dan memberi instruksi untuk melakukan absensi masuk terlebih dahulu.
+
+12.4 Alur Pengajuan Izin
+- Pegawai membuka form izin.
+- Pegawai mengisi jenis izin, tanggal mulai, tanggal selesai, dan keterangan.
+- Sistem menyimpan data dengan status pending.
+- Admin dapat melihat pengajuan tersebut di daftar persetujuan.
+
+12.5 Alur Persetujuan Izin
+- Admin membuka halaman persetujuan izin.
+- Admin melihat daftar pengajuan.
+- Admin memilih setujui atau tolak.
+- Sistem mengubah status approval sesuai keputusan.
+
+13. Kebutuhan Antarmuka (UI/UX)
+- Tampilan login harus sederhana dan modern.
+- Dashboard pegawai harus fokus pada aksi utama: absensi masuk, absensi pulang, dan izin.
+- Dashboard admin harus menampilkan ringkasan data dan akses ke daftar izin serta rekap.
+- Form input harus memiliki validasi sisi klien dan server.
+- Sistem harus menampilkan pesan sukses atau error yang jelas.
+
+14. Kriteria Penerimaan
+AC1. Login
+- Pengguna dengan akun valid dapat masuk ke sistem.
+- Pengguna dengan akun tidak valid akan ditolak dan melihat pesan error.
+
+AC2. Absensi
+- Absensi masuk dan pulang berhasil tersimpan ke database dengan data tanggal dan jam yang benar.
+- Data absensi tidak dibuat ganda untuk tanggal yang sama.
+
+AC3. Izin
+- Pengajuan izin berhasil disimpan dan muncul di halaman admin.
+- Status izin berubah sesuai keputusan admin.
+
+AC4. Rekap
+- Admin dapat melihat data absensi berdasarkan pegawai dan rentang tanggal tertentu.
+
+15. Batasan dan Asumsi
+- Sistem ini tidak mencakup verifikasi biometrik, lokasi, atau wajah.
+- Sistem mengasumsikan server sudah memiliki PHP dan MySQL/MariaDB.
+- Aplikasi ini cocok untuk skala kecil hingga menengah dengan jumlah pengguna yang tidak terlalu besar.
+- Pengaturan jam kerja saat ini bersifat sederhana dan tidak mendukung banyak shift secara kompleks.
+
+16. Risiko dan Mitigasi
+- Risiko: data duplikat akibat double submit.
+  Mitigasi: gunakan pengecekan unik per pengguna per tanggal.
+- Risiko: akses tidak sah ke halaman admin.
+  Mitigasi: gunakan sesi dan pengecekan role.
+- Risiko: input tidak valid.
+  Mitigasi: lakukan sanitasi dan validasi server-side.
+
+17. Rencana Rilis
+- Rilis 1: autentikasi, dashboard, absensi masuk/pulang, izin, approval, rekap dasar.
+- Rilis 2: ekspor data ke Excel/CSV, notifikasi, audit log, pencarian dan filter lebih lanjut.
+- Rilis 3: manajemen shift, aturan absensi yang lebih kompleks, dan integrasi dengan sistem lain.
+
+18. Catatan Pengembang
+- Struktur proyek utama dapat ditemukan pada folder admin, pegawai, core, serta entry point index.php.
+- Database awal dapat dibangun menggunakan file database.sql.
+
+Dokumen ini disusun untuk memberikan gambaran yang lebih detail mengenai kebutuhan, alur, dan batasan sistem sebelum pengembangan lebih lanjut.
