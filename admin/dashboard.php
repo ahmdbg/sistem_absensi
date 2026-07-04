@@ -1,4 +1,5 @@
 <?php
+
 /**
  * File: admin/dashboard.php
  * Dashboard Utama Administrator
@@ -54,20 +55,35 @@ try {
     // 3. Hitung jumlah pengajuan izin pending untuk badge di sidebar
     $stmt_pending = $pdo->query("SELECT COUNT(*) FROM pengajuan_izin WHERE status_approval = 'pending'");
     $pending_count = $stmt_pending->fetchColumn();
-
 } catch (PDOException $e) {
     die("Terjadi kesalahan pengambilan data dashboard: " . $e->getMessage());
 }
 
 // Helper format tanggal Indonesia
-function tgl_indonesia($tanggal) {
+function tgl_indonesia($tanggal)
+{
     $hari = [
-        'Sunday' => 'Minggu', 'Monday' => 'Senin', 'Tuesday' => 'Selasa',
-        'Wednesday' => 'Rabu', 'Thursday' => 'Kamis', 'Friday' => 'Jumat', 'Saturday' => 'Sabtu'
+        'Sunday' => 'Minggu',
+        'Monday' => 'Senin',
+        'Tuesday' => 'Selasa',
+        'Wednesday' => 'Rabu',
+        'Thursday' => 'Kamis',
+        'Friday' => 'Jumat',
+        'Saturday' => 'Sabtu'
     ];
     $bulan = [
-        1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        1 => 'Januari',
+        'Februari',
+        'Maret',
+        'April',
+        'Mei',
+        'Juni',
+        'Juli',
+        'Agustus',
+        'September',
+        'Oktober',
+        'November',
+        'Desember'
     ];
     $timestamp = strtotime($tanggal);
     $hari_en = date('l', $timestamp);
@@ -80,6 +96,7 @@ function tgl_indonesia($tanggal) {
 ?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <!-- Auto Refresh 30 Detik -->
@@ -89,6 +106,7 @@ function tgl_indonesia($tanggal) {
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-slate-50 font-sans min-h-screen text-slate-800 flex flex-col md:flex-row">
 
     <!-- Mobile Header -->
@@ -163,17 +181,17 @@ function tgl_indonesia($tanggal) {
                 </svg>
                 Rekap Kehadiran
             </a>
+            <div class="p-4 border-t border-slate-800">
+                <a href="../logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar?')" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-all duration-150">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    Logout / Keluar
+                </a>
+            </div>
         </nav>
 
         <!-- Logout -->
-        <div class="p-4 border-t border-slate-800">
-            <a href="../logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar?')" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-all duration-150">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                </svg>
-                Logout / Keluar
-            </a>
-        </div>
     </aside>
 
     <!-- Main Content Panel -->
@@ -184,7 +202,7 @@ function tgl_indonesia($tanggal) {
                 <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Dashboard Administrator</h1>
                 <p class="text-slate-500 text-sm">Monitoring presensi kehadiran karyawan & guru sekolah secara langsung (Real-time).</p>
             </div>
-            
+
             <div class="bg-white rounded-2xl px-5 py-3 shadow-sm border border-slate-100 flex items-center gap-3 text-xs font-semibold text-slate-600">
                 <span class="relative flex h-2.5 w-2.5">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -362,4 +380,5 @@ function tgl_indonesia($tanggal) {
         }
     </script>
 </body>
+
 </html>

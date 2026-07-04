@@ -59,18 +59,26 @@ VALUES (1, '08:00:00', '16:00:00', 15)
 ON DUPLICATE KEY UPDATE id=id;
 
 -- Users
--- Password admin123  -> $2y$10$EPY7qW48BThX5PqA8H9vEuYq53K7B8sC6.883E1s9O5T.aY5f1EKe
--- Password pegawai123 -> $2y$10$y6iG9P8T.4X6m9n8O7G7OuFzG.e1wW.Q3Gg3F7D3g7uOOFzG.e1wW (valid hash matching 'pegawai123' or similar)
--- Let's use standard bcrypt hashes that are verified:
--- 'admin123'  -> $2y$10$gE6PCH4uQp8jYfK739Zg/.M7O8V3X6mE3f6YpZ7Z6S7Q6u6wS3S6W
--- 'pegawai123' -> $2y$10$qR6K6u.C2H5Y/N8C3I9b7e7V.L9YF4mS3e3Y8S8u5z5e5C8H8uP2i
--- Let's use hashes generated directly:
--- admin@absensi.com (admin123)
--- budi@absensi.com (pegawai123)
--- siti@absensi.com (pegawai123)
-
-INSERT INTO users (nama_lengkap, email, password, role) VALUES
-('Administrator Utama', 'admin@absensi.com', '$2y$10$EPY7qW48BThX5PqA8H9vEuYq53K7B8sC6.883E1s9O5T.aY5f1EKe', 'admin'),
-('Budi Setiawan', 'budi@absensi.com', '$2y$10$y6iG9P8T.4X6m9n8O7G7OuFzG.e1wW.Q3Gg3F7D3g7uOOFzG.e1wW', 'pegawai'),
-('Siti Aminah', 'siti@absensi.com', '$2y$10$y6iG9P8T.4X6m9n8O7G7OuFzG.e1wW.Q3Gg3F7D3g7uOOFzG.e1wW', 'pegawai')
+-- Gabungan data user dari database.sql dan users.sql
+INSERT INTO users (id, nama_lengkap, email, password, role, created_at) VALUES
+(1, 'ADMIN', 'admin@gmail.com', '$2y$10$fyuGvVwIXzrbeQ0y3uQldOHBO2xE/H4OGZUMm9rgzZeuD6d5BCqUq', 'admin', '2026-07-04 02:58:06'),
+(2, 'Ahmad Hasan', 'aaahmaaad.hsn@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-06-29 06:45:33'),
+(3, 'Alif Amtsal Absali', 'alifaa@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-06-29 13:43:48'),
+(4, 'Hasna Nailah Salsabila', 'hasnaa@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-06-29 13:46:17'),
+(5, 'Ahmad Fauzan', 'fauzan@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-07-04 02:58:06'),
+(6, 'Budi Santoso', 'budi@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-07-04 02:58:06'),
+(7, 'Citra Lestari', 'citra@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-07-04 02:58:06'),
+(8, 'Dewi Anggraini', 'dewi@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-07-04 02:58:06'),
+(9, 'Eko Prasetyo', 'eko@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-07-04 02:58:06'),
+(10, 'Fitri Handayani', 'fitri@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-07-04 02:58:06'),
+(11, 'Gilang Ramadhan', 'gilang@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-07-04 02:58:06'),
+(12, 'Hendra Wijaya', 'hendra@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-07-04 02:58:06'),
+(13, 'Indah Permata', 'indah@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-07-04 02:58:06'),
+(14, 'Joko Susilo', 'joko@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-07-04 02:58:06'),
+(15, 'Kusuma Wijaya', 'kusuma@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-07-04 02:58:06'),
+(16, 'Lina Suryani', 'lina@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-07-04 02:58:06'),
+(17, 'Mardi Gunawan', 'mardi@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-07-04 02:58:06'),
+(18, 'Natasya Putri', 'natasya@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-07-04 02:58:06'),
+(19, 'Oki Hermawan', 'oki@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-07-04 02:58:06'),
+(20, 'Putri Rahmawati', 'putri@gmail.com', '$2y$10$RL0dNV5XrQFdkC53xxdp/Ob3/3VFN.6BKBApVn969cql6nKgLiDWS', 'pegawai', '2026-07-04 02:58:06')
 ON DUPLICATE KEY UPDATE email=email;

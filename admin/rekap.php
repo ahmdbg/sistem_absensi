@@ -1,4 +1,5 @@
 <?php
+
 /**
  * File: admin/rekap.php
  * Laporan Rekapitulasi Presensi Bulanan Pegawai
@@ -39,19 +40,29 @@ try {
     // 2. Hitung jumlah pengajuan izin pending untuk badge di sidebar
     $stmt_pending = $pdo->query("SELECT COUNT(*) FROM pengajuan_izin WHERE status_approval = 'pending'");
     $pending_count = $stmt_pending->fetchColumn();
-
 } catch (PDOException $e) {
     die("Gagal mengompilasi rekapitulasi kehadiran: " . $e->getMessage());
 }
 
 // Nama bulan Indonesia
 $nama_bulan_id = [
-    '01' => 'Januari', '02' => 'Februari', '03' => 'Maret', '04' => 'April', '05' => 'Mei', '06' => 'Juni',
-    '07' => 'Juli', '08' => 'Agustus', '09' => 'September', '10' => 'Oktober', '11' => 'November', '12' => 'Desember'
+    '01' => 'Januari',
+    '02' => 'Februari',
+    '03' => 'Maret',
+    '04' => 'April',
+    '05' => 'Mei',
+    '06' => 'Juni',
+    '07' => 'Juli',
+    '08' => 'Agustus',
+    '09' => 'September',
+    '10' => 'Oktober',
+    '11' => 'November',
+    '12' => 'Desember'
 ];
 ?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -65,20 +76,29 @@ $nama_bulan_id = [
                 background: white !important;
                 color: black !important;
             }
-            aside, #mobile-header, #filter-card, #print-btn, #mobileMenuBtn {
+
+            aside,
+            #mobile-header,
+            #filter-card,
+            #print-btn,
+            #mobileMenuBtn {
                 display: none !important;
             }
+
             main {
                 padding: 0 !important;
                 margin: 0 !important;
                 width: 100% !important;
             }
+
             .no-print {
                 display: none !important;
             }
+
             .print-border {
                 border: 1px solid #cbd5e1 !important;
             }
+
             .print-header {
                 display: block !important;
                 text-align: center;
@@ -87,6 +107,7 @@ $nama_bulan_id = [
         }
     </style>
 </head>
+
 <body class="bg-slate-50 font-sans min-h-screen text-slate-800 flex flex-col md:flex-row">
 
     <!-- Mobile Header -->
@@ -161,22 +182,22 @@ $nama_bulan_id = [
                 </svg>
                 Rekap Kehadiran
             </a>
+            <!-- Logout -->
+            <div class="p-4 border-t border-slate-800">
+                <a href="../logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar?')" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-all duration-150">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    Logout / Keluar
+                </a>
+            </div>
         </nav>
 
-        <!-- Logout -->
-        <div class="p-4 border-t border-slate-800">
-            <a href="../logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar?')" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-all duration-150">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                </svg>
-                Logout / Keluar
-            </a>
-        </div>
     </aside>
 
     <!-- Main Content Panel -->
     <main class="flex-1 p-6 md:p-10">
-        
+
         <!-- Header Cop Surat (Hanya Tampil Saat Dicetak Print) -->
         <div class="hidden print:block text-center border-b-2 border-slate-900 pb-5 mb-8">
             <h1 class="text-xl font-bold uppercase tracking-wider">YAYASAN PENDIDIKAN NASIONAL</h1>
@@ -190,13 +211,23 @@ $nama_bulan_id = [
                 <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Rekapitulasi Presensi</h1>
                 <p class="text-slate-500 text-sm">Lihat, filter, dan cetak akumulasi kinerja kehadiran karyawan dan guru.</p>
             </div>
-            
-            <button id="print-btn" onclick="window.print()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-lg shadow-indigo-500/10 flex items-center gap-2 transition-all cursor-pointer">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                </svg>
-                Cetak Laporan (Print)
-            </button>
+
+            <div class="flex flex-col sm:flex-row gap-3 no-print">
+                <a href="export_rekap_excel.php?bulan=<?php echo $filter_bulan; ?>&tahun=<?php echo $filter_tahun; ?>"
+                   class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-lg shadow-emerald-500/10 flex items-center justify-center gap-2 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Export Excel
+                </a>
+
+                <button id="print-btn" onclick="window.print()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-lg shadow-indigo-500/10 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    Cetak Laporan (Print)
+                </button>
+            </div>
         </div>
 
         <!-- Filter Form Card (Hidden on print) -->
@@ -217,9 +248,9 @@ $nama_bulan_id = [
                     <label for="tahun" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Pilih Tahun</label>
                     <select id="tahun" name="tahun" required
                         class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 text-sm">
-                        <?php 
+                        <?php
                         $thn_sekarang = (int)date('Y');
-                        for ($t = $thn_sekarang - 3; $t <= $thn_sekarang; $t++): 
+                        for ($t = $thn_sekarang - 3; $t <= $thn_sekarang; $t++):
                         ?>
                             <option value="<?php echo $t; ?>" <?php echo $filter_tahun === $t ? 'selected' : ''; ?>><?php echo $t; ?></option>
                         <?php endfor; ?>
@@ -319,4 +350,5 @@ $nama_bulan_id = [
         }
     </script>
 </body>
+
 </html>

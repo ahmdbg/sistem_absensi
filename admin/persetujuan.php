@@ -1,4 +1,5 @@
 <?php
+
 /**
  * File: admin/persetujuan.php
  * Halaman Persetujuan Izin / Cuti Karyawan
@@ -37,16 +38,26 @@ try {
         ORDER BY p.id DESC LIMIT 15
     ");
     $daftar_riwayat = $stmt_processed->fetchAll();
-
 } catch (PDOException $e) {
     die("Gagal mengambil data pengajuan izin: " . $e->getMessage());
 }
 
 // Helper format tanggal Indonesia
-function tgl_indonesia($tanggal) {
+function tgl_indonesia($tanggal)
+{
     $bulan = [
-        1 => 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-        'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'
+        1 => 'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'Mei',
+        'Jun',
+        'Jul',
+        'Agu',
+        'Sep',
+        'Okt',
+        'Nov',
+        'Des'
     ];
     $timestamp = strtotime($tanggal);
     $tgl = date('d', $timestamp);
@@ -57,6 +68,7 @@ function tgl_indonesia($tanggal) {
 ?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -64,6 +76,7 @@ function tgl_indonesia($tanggal) {
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-slate-50 font-sans min-h-screen text-slate-800 flex flex-col md:flex-row">
 
     <!-- Mobile Header -->
@@ -138,17 +151,17 @@ function tgl_indonesia($tanggal) {
                 </svg>
                 Rekap Kehadiran
             </a>
+            <!-- Logout -->
+            <div class="p-4 border-t border-slate-800">
+                <a href="../logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar?')" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-all duration-150">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    Logout / Keluar
+                </a>
+            </div>
         </nav>
 
-        <!-- Logout -->
-        <div class="p-4 border-t border-slate-800">
-            <a href="../logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar?')" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-all duration-150">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                </svg>
-                Logout / Keluar
-            </a>
-        </div>
     </aside>
 
     <!-- Main Content Panel -->
@@ -171,9 +184,9 @@ function tgl_indonesia($tanggal) {
                 </svg>
                 <div>
                     <span class="font-bold"><?php echo $_SESSION['flash_msg']['type'] === 'success' ? 'Berhasil:' : 'Gagal:'; ?></span>
-                    <?php 
-                        echo htmlspecialchars($_SESSION['flash_msg']['text']); 
-                        unset($_SESSION['flash_msg']);
+                    <?php
+                    echo htmlspecialchars($_SESSION['flash_msg']['text']);
+                    unset($_SESSION['flash_msg']);
                     ?>
                 </div>
             </div>
@@ -329,4 +342,5 @@ function tgl_indonesia($tanggal) {
         }
     </script>
 </body>
+
 </html>

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * File: pegawai/izin.php
  * Form Pengajuan Izin / Cuti Pegawai
@@ -28,10 +29,21 @@ try {
 }
 
 // Helper untuk format tanggal Indonesia
-function tgl_indonesia($tanggal) {
+function tgl_indonesia($tanggal)
+{
     $bulan = [
-        1 => 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-        'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'
+        1 => 'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'Mei',
+        'Jun',
+        'Jul',
+        'Agu',
+        'Sep',
+        'Okt',
+        'Nov',
+        'Des'
     ];
     $timestamp = strtotime($tanggal);
     $tgl = date('d', $timestamp);
@@ -42,6 +54,7 @@ function tgl_indonesia($tanggal) {
 ?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -49,6 +62,7 @@ function tgl_indonesia($tanggal) {
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-slate-50 font-sans min-h-screen text-slate-800 flex flex-col md:flex-row">
 
     <!-- Mobile Header -->
@@ -104,17 +118,17 @@ function tgl_indonesia($tanggal) {
                 </svg>
                 Pengajuan Izin
             </a>
+            <!-- Logout Area -->
+            <div class="p-4 border-t border-slate-800">
+                <a href="../logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar?')" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-all duration-150">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    Logout / Keluar
+                </a>
+            </div>
         </nav>
 
-        <!-- Logout Area -->
-        <div class="p-4 border-t border-slate-800">
-            <a href="../logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar?')" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-all duration-150">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                </svg>
-                Logout / Keluar
-            </a>
-        </div>
     </aside>
 
     <!-- Main Content Panel -->
@@ -137,9 +151,9 @@ function tgl_indonesia($tanggal) {
                 </svg>
                 <div>
                     <span class="font-bold"><?php echo $_SESSION['flash_msg']['type'] === 'success' ? 'Berhasil:' : 'Gagal:'; ?></span>
-                    <?php 
-                        echo htmlspecialchars($_SESSION['flash_msg']['text']); 
-                        unset($_SESSION['flash_msg']);
+                    <?php
+                    echo htmlspecialchars($_SESSION['flash_msg']['text']);
+                    unset($_SESSION['flash_msg']);
                     ?>
                 </div>
             </div>
@@ -149,11 +163,11 @@ function tgl_indonesia($tanggal) {
             <!-- Form Card -->
             <div class="lg:col-span-1 bg-white rounded-2xl p-6 shadow-sm border border-slate-100 h-fit">
                 <h2 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-4 mb-5">Ajukan Izin Baru</h2>
-                
+
                 <form action="proses_izin.php" method="POST" class="space-y-4">
                     <div>
                         <label for="jenis_izin" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Jenis Izin</label>
-                        <select id="jenis_izin" name="jenis_izin" required 
+                        <select id="jenis_izin" name="jenis_izin" required
                             class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-800 text-sm">
                             <option value="sakit">Sakit</option>
                             <option value="cuti">Cuti Tahunan</option>
@@ -180,7 +194,7 @@ function tgl_indonesia($tanggal) {
                             class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-800 placeholder-slate-400 text-sm"></textarea>
                     </div>
 
-                    <button type="submit" 
+                    <button type="submit"
                         class="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/15 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-sm mt-2">
                         Kirim Pengajuan Izin
                     </button>
@@ -262,4 +276,5 @@ function tgl_indonesia($tanggal) {
         }
     </script>
 </body>
+
 </html>

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * File: pegawai/dashboard.php
  * Dashboard Utama untuk Pegawai / Guru
@@ -54,14 +55,30 @@ try {
 }
 
 // Helper untuk format tanggal Indonesia
-function tanggal_indonesia($tanggal) {
+function tanggal_indonesia($tanggal)
+{
     $hari = [
-        'Sunday' => 'Minggu', 'Monday' => 'Senin', 'Tuesday' => 'Selasa',
-        'Wednesday' => 'Rabu', 'Thursday' => 'Kamis', 'Friday' => 'Jumat', 'Saturday' => 'Sabtu'
+        'Sunday' => 'Minggu',
+        'Monday' => 'Senin',
+        'Tuesday' => 'Selasa',
+        'Wednesday' => 'Rabu',
+        'Thursday' => 'Kamis',
+        'Friday' => 'Jumat',
+        'Saturday' => 'Sabtu'
     ];
     $bulan = [
-        1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        1 => 'Januari',
+        'Februari',
+        'Maret',
+        'April',
+        'Mei',
+        'Juni',
+        'Juli',
+        'Agustus',
+        'September',
+        'Oktober',
+        'November',
+        'Desember'
     ];
     $timestamp = strtotime($tanggal);
     $hari_en = date('l', $timestamp);
@@ -74,6 +91,7 @@ function tanggal_indonesia($tanggal) {
 ?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -81,6 +99,7 @@ function tanggal_indonesia($tanggal) {
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-slate-50 font-sans min-h-screen text-slate-800 flex flex-col md:flex-row">
 
     <!-- Mobile Header -->
@@ -136,17 +155,17 @@ function tanggal_indonesia($tanggal) {
                 </svg>
                 Pengajuan Izin
             </a>
+            <!-- Logout Area -->
+            <div class="p-4 border-t border-slate-800">
+                <a href="../logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar?')" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-all duration-150">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    Logout / Keluar
+                </a>
+            </div>
         </nav>
 
-        <!-- Logout Area -->
-        <div class="p-4 border-t border-slate-800">
-            <a href="../logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar?')" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-all duration-150">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                </svg>
-                Logout / Keluar
-            </a>
-        </div>
     </aside>
 
     <!-- Main Content Panel -->
@@ -165,7 +184,7 @@ function tanggal_indonesia($tanggal) {
                     </svg>
                 </div>
                 <div>
-                    <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Waktu Server (Asia/Jakarta)</p>
+                    <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Waktu (Asia/Jakarta)</p>
                     <p class="text-slate-800 font-bold text-sm leading-none mt-1"><?php echo tanggal_indonesia($hari_ini); ?></p>
                     <p id="live-clock" class="text-blue-600 font-extrabold text-lg mt-1 tracking-wider">00:00:00</p>
                 </div>
@@ -184,9 +203,9 @@ function tanggal_indonesia($tanggal) {
                 </svg>
                 <div>
                     <span class="font-bold"><?php echo $_SESSION['flash_msg']['type'] === 'success' ? 'Berhasil:' : 'Gagal:'; ?></span>
-                    <?php 
-                        echo htmlspecialchars($_SESSION['flash_msg']['text']); 
-                        unset($_SESSION['flash_msg']);
+                    <?php
+                    echo htmlspecialchars($_SESSION['flash_msg']['text']);
+                    unset($_SESSION['flash_msg']);
                     ?>
                 </div>
             </div>
@@ -259,7 +278,7 @@ function tanggal_indonesia($tanggal) {
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
                 <div>
                     <span class="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md text-xs font-semibold uppercase tracking-wider">Status Kehadiran Hari Ini</span>
-                    
+
                     <div class="grid grid-cols-2 gap-4 mt-5">
                         <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
                             <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Absen Masuk</p>
@@ -291,7 +310,7 @@ function tanggal_indonesia($tanggal) {
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    Aplikasi mencatat koordinat waktu server secara akurat.
+                    Aplikasi mencatat koordinat waktu secara akurat.
                 </div>
             </div>
         </div>
@@ -398,4 +417,5 @@ function tanggal_indonesia($tanggal) {
         }
     </script>
 </body>
+
 </html>
